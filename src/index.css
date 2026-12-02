@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Brand colours and fonts. Use them in classes like bg-ink-900, text-gold-400, font-display */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink-950: #0b0b0f;
+  --color-ink-900: #111117;
+  --color-ink-850: #15151c;
+  --color-ink-800: #1b1b24;
+  --color-ink-700: #262632;
+  --color-ink-600: #363645;
+  --color-ink-500: #4a4a5c;
+
+  --color-gold-200: #f7e3b0;
+  --color-gold-300: #f1cf7c;
+  --color-gold-400: #e8b84a;
+  --color-gold-500: #d29f2c;
+  --color-gold-600: #a97c1d;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ink-950 text-zinc-300 font-sans antialiased;
+  min-height: 100dvh;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display text-zinc-50;
+}
+
+::selection {
+  @apply bg-gold-400/30 text-white;
+}
+
+/* Reusable pieces: use them like class="btn-gold" */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition
+    disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+}
+@utility btn-gold {
+  @apply btn bg-gold-400 text-ink-950 hover:bg-gold-300;
+}
+@utility btn-ghost {
+  @apply btn border border-ink-600 text-zinc-200 hover:border-gold-400/60 hover:text-white;
+}
+@utility card {
+  @apply rounded-2xl border border-ink-700 bg-ink-900/80;
+}
+@utility input {
+  @apply w-full rounded-xl border border-ink-600 bg-ink-850 px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500
+    outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20;
+}
+@utility link {
+  @apply font-medium text-gold-400 underline-offset-4 hover:text-gold-300 hover:underline;
+}

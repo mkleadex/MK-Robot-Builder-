@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules
+dist
+.netlify
+
+# Secret files: NEVER commit these
+.env
+.env.local
+.env.*.local
+supabase/.env
+supabase/functions/.env
+
+# Supabase local dev files
+supabase/.temp
+supabase/.branches
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
